@@ -4,6 +4,7 @@ import Button from './ui/Button.jsx'
 const links = [
   { to: '/tricks', label: 'Tricks' },
   { to: '/cheatsheets', label: 'Cheatsheets' },
+  { to: '/handwritten-pdfs', label: 'Handwritten PDFs' },
   { to: '/blog', label: 'Blog' },
   { to: '/quiz', label: 'Quiz' },
 ]

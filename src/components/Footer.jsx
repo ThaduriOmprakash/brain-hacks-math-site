@@ -14,6 +14,7 @@ const columns = [
     links: [
       { label: 'Daily quiz', to: '/quiz' },
       { label: 'Exam maths', to: '/tricks#exam-maths' },
+      { label: 'Handwritten PDFs', to: '/handwritten-pdfs' },
     ],
   },
   {
