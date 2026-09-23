@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
@@ -16,8 +17,40 @@ import Terms from './pages/Terms.jsx'
 import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
+  useEffect(() => {
+    const blockBrowserActions = (event) => {
+      const key = event.key.toLowerCase()
+      const modified = event.ctrlKey || event.metaKey
+
+      if (
+        event.type === 'contextmenu' ||
+        event.type === 'copy' ||
+        event.type === 'cut' ||
+        event.type === 'dragstart' ||
+        event.key === 'PrintScreen' ||
+        (modified && ['c', 's', 'u', 'p'].includes(key))
+      ) {
+        event.preventDefault()
+      }
+    }
+
+    document.addEventListener('contextmenu', blockBrowserActions)
+    document.addEventListener('copy', blockBrowserActions)
+    document.addEventListener('cut', blockBrowserActions)
+    document.addEventListener('dragstart', blockBrowserActions)
+    document.addEventListener('keydown', blockBrowserActions)
+
+    return () => {
+      document.removeEventListener('contextmenu', blockBrowserActions)
+      document.removeEventListener('copy', blockBrowserActions)
+      document.removeEventListener('cut', blockBrowserActions)
+      document.removeEventListener('dragstart', blockBrowserActions)
+      document.removeEventListener('keydown', blockBrowserActions)
+    }
+  }, [])
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col content-protected">
       <Navbar />
       <main className="flex-1">
         <Routes>
