@@ -3,6 +3,7 @@ import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import Home from './pages/Home.jsx'
 import Tricks from './pages/Tricks.jsx'
+import Cheatsheets from './pages/Cheatsheets.jsx'
 import TrickDetail from './pages/TrickDetail.jsx'
 import Blog from './pages/Blog.jsx'
 import BlogPost from './pages/BlogPost.jsx'
@@ -21,6 +22,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/tricks" element={<Tricks />} />
+          <Route path="/cheatsheets" element={<Cheatsheets />} />
           <Route path="/tricks/:category/:trick" element={<TrickDetail />} />
           <Route path="/blog" element={<Blog />} />
           <Route path="/blog/:slug" element={<BlogPost />} />
