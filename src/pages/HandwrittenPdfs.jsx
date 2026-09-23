@@ -1,42 +1,6 @@
 import Card from '../components/ui/Card.jsx'
 import SEO from '../components/SEO.jsx'
-
-const topicSheets = [
-  { title: 'Multiplication', folder: 'topics/multiplication' },
-  { title: 'Squares and cubes', folder: 'topics/squares-cubes' },
-  { title: 'Fast arithmetic', folder: 'topics/fast-arithmetic' },
-  { title: 'Percentages and fractions', folder: 'topics/percentages-fractions' },
-]
-
-const examSheets = [
-  { title: 'School exams', folder: 'exams/school' },
-  { title: 'Competitive exams', folder: 'exams/competitive' },
-  { title: 'Aptitude exams', folder: 'exams/aptitude' },
-]
-
-function PdfGroup({ title, items, rotateOffset = 0 }) {
-  return (
-    <section>
-      <h2 className="text-3xl">{title}</h2>
-      <div className="mt-6 grid sm:grid-cols-2 gap-5">
-        {items.map((item, index) => (
-          <Card
-            key={item.folder}
-            tone="postit"
-            rotate={(index + rotateOffset) % 2 === 0 ? '-rotate-1' : 'rotate-1'}
-            className="h-full"
-          >
-            <h3 className="text-2xl">{item.title}</h3>
-            <p className="mt-3 text-pencil/70">
-              Handwritten notes and solved examples will appear here.
-            </p>
-            <p className="mt-4 text-sm text-pencil/50">Folder: /public/pdfs/{item.folder}</p>
-          </Card>
-        ))}
-      </div>
-    </section>
-  )
-}
+import { handwrittenPdfs } from '../data/resources.js'
 
 export default function HandwrittenPdfs() {
   return (
@@ -51,10 +15,24 @@ export default function HandwrittenPdfs() {
         Topic-wise and exam-wise notes, built one useful page at a time.
       </p>
 
-      <div className="mt-14 space-y-16">
-        <PdfGroup title="By topic" items={topicSheets} />
-        <PdfGroup title="By exam" items={examSheets} rotateOffset={1} />
-      </div>
+      {handwrittenPdfs.length > 0 ? (
+        <div className="mt-12 grid sm:grid-cols-2 gap-6">
+          {handwrittenPdfs.map((pdf, index) => (
+            <Card key={pdf.file} tone="postit" rotate={index % 2 === 0 ? '-rotate-1' : 'rotate-1'} className="h-full">
+              <p className="text-sm text-pencil/60">{pdf.group}</p>
+              <h2 className="mt-2 text-2xl">{pdf.title}</h2>
+              <a href={pdf.file} target="_blank" rel="noreferrer" className="mt-5 inline-block underline decoration-wavy underline-offset-4">
+                Open handwritten PDF →
+              </a>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <Card className="mt-12 text-center" decoration="tape">
+          <h2 className="text-2xl">Handwritten PDFs are coming soon</h2>
+          <p className="mt-3 text-pencil/70">Add your first PDF to the resource list when it is ready.</p>
+        </Card>
+      )}
     </div>
   )
 }

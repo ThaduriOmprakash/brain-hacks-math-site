@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom'
 import Card from '../components/ui/Card.jsx'
 import SEO from '../components/SEO.jsx'
-import { categories } from '../data/tricks.js'
+import { cheatsheets } from '../data/resources.js'
 
 export default function Cheatsheets() {
   return (
@@ -16,41 +15,32 @@ export default function Cheatsheets() {
         Quick reminders for the shortcuts worth keeping close while you practise.
       </p>
 
-      <div className="mt-12 grid sm:grid-cols-2 gap-6">
-        {categories.map((category, index) => (
-          <Card
-            key={category.slug}
-            tone="postit"
-            rotate={index % 2 === 0 ? '-rotate-1' : 'rotate-1'}
-            className="h-full"
-          >
-            <div className="flex items-center gap-3">
-              <span
-                aria-hidden="true"
-                className="grid place-items-center h-10 w-10 rounded-full border-2 border-pencil font-heading text-xl"
-              >
-                {category.icon}
-              </span>
-              <h2 className="text-2xl">{category.title}</h2>
-            </div>
-            <ul className="mt-5 space-y-3">
-              {category.tricks.map((trick) => (
-                <li key={trick.slug}>
-                  <Link
-                    to={`/tricks/${category.slug}/${trick.slug}`}
-                    className="group flex items-baseline justify-between gap-4 border-b border-pencil/20 pb-2"
-                  >
-                    <span className="group-hover:underline decoration-wavy underline-offset-4">
-                      {trick.title}
-                    </span>
-                    <span aria-hidden="true" className="text-xl shrink-0">→</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        ))}
-      </div>
+      {cheatsheets.length > 0 ? (
+        <div className="mt-12 grid sm:grid-cols-2 gap-6">
+          {cheatsheets.map((sheet, index) => (
+            <Card key={sheet.file} tone="postit" rotate={index % 2 === 0 ? '-rotate-1' : 'rotate-1'} className="h-full">
+              <p className="text-sm text-pencil/60">{sheet.category}</p>
+              <h2 className="mt-2 text-2xl">{sheet.title}</h2>
+              <a href={sheet.file} target="_blank" rel="noreferrer" className="mt-5 block">
+                <img
+                  src={sheet.file}
+                  alt={`${sheet.title} cheatsheet`}
+                  loading="lazy"
+                  className="mt-4 w-full rounded-wobbly-sm border-2 border-pencil/30 object-contain"
+                />
+                <span className="mt-5 inline-block underline decoration-wavy underline-offset-4">
+                  Open full cheatsheet →
+                </span>
+              </a>
+            </Card>
+          ))}
+        </div>
+      ) : (
+        <Card className="mt-12 text-center" decoration="tape">
+          <h2 className="text-2xl">Cheatsheets are coming soon</h2>
+          <p className="mt-3 text-pencil/70">Add your first cheatsheet to the resource list when it is ready.</p>
+        </Card>
+      )}
     </div>
   )
 }
