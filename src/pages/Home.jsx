@@ -67,8 +67,9 @@ function CardCarousel({ items, label, renderItem }) {
   }
 
   function move(direction) {
+    const isSmallScreen = window.innerWidth < 640
     viewportRef.current?.scrollBy({
-      left: direction * (viewportRef.current.clientWidth * 0.9),
+      left: direction * (viewportRef.current.clientWidth * (isSmallScreen ? 0.78 : 0.9)),
       behavior: 'smooth',
     })
   }
@@ -87,7 +88,7 @@ function CardCarousel({ items, label, renderItem }) {
         className="flex gap-6 overflow-x-auto pb-3 snap-x snap-mandatory scrollbar-none"
       >
         {items.map((item, index) => (
-          <div key={item.slug ?? item.title} className="min-w-[86%] snap-start sm:min-w-[48%] md:min-w-0 md:flex-1">
+          <div key={item.slug ?? item.title} className="shrink-0 min-w-[min(78%,20rem)] snap-start sm:min-w-[min(48%,22rem)] md:min-w-0 md:flex-1">
             {renderItem(item, index)}
           </div>
         ))}
