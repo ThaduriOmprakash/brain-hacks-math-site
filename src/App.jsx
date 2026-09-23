@@ -15,6 +15,7 @@ import Contact from './pages/Contact.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Terms from './pages/Terms.jsx'
 import NotFound from './pages/NotFound.jsx'
+import ScrollReveal from './components/ScrollReveal.jsx'
 
 export default function App() {
   useEffect(() => {
@@ -52,23 +53,25 @@ export default function App() {
   return (
     <div className="min-h-screen flex flex-col content-protected">
       <Navbar />
-      <main className="flex-1">
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/tricks" element={<Tricks />} />
-          <Route path="/cheatsheets" element={<Cheatsheets />} />
-          <Route path="/handwritten-pdfs" element={<HandwrittenPdfs />} />
-          <Route path="/tricks/:category/:trick" element={<TrickDetail />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<BlogPost />} />
-          <Route path="/quiz" element={<Quiz />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contact" element={<Contact />} />
-          <Route path="/privacy" element={<Privacy />} />
-          <Route path="/terms" element={<Terms />} />
-          <Route path="*" element={<NotFound />} />
-        </Routes>
-      </main>
+      <ScrollReveal>
+        <main className="flex-1">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/tricks" element={<Tricks />} />
+            <Route path="/cheatsheets" element={<Cheatsheets />} />
+            <Route path="/handwritten-pdfs" element={<HandwrittenPdfs />} />
+            <Route path="/tricks/:category/:trick" element={<TrickDetail />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<BlogPost />} />
+            <Route path="/quiz" element={<Quiz />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
+            <Route path="*" element={<NotFound />} />
+          </Routes>
+        </main>
+      </ScrollReveal>
       <Footer />
     </div>
   )
