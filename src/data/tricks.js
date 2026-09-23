@@ -95,6 +95,28 @@ export const categories = [
           working: 'units: 3×2=6 · cross: 2×2 + 3×4 = 16 · tens: 2×4=8 → 8, 16, 6 → carry',
           answer: '966',
         },
+        introduction:
+          'Two two-digit numbers can be multiplied in three place-value moves: units, cross-products, and tens. Keeping those moves separate makes the calculation easier to track mentally than a full written grid.',
+        workedExamples: [
+          { problem: '12 × 34', steps: ['Units: 2 × 4 = 8.', 'Cross: 1 × 4 + 2 × 3 = 10.', 'Tens: 1 × 3 = 3.', 'Combine 3 | 10 | 8 and carry: 408.'], answer: '408' },
+          { problem: '27 × 43', steps: ['Units: 7 × 3 = 21: write 1, carry 2.', 'Cross: 2 × 3 + 7 × 4 + 2 = 36: write 6, carry 3.', 'Tens: 2 × 4 + 3 = 11.', 'The answer is 1161.'], answer: '1161' },
+          { problem: '56 × 18', steps: ['Units: 6 × 8 = 48: write 8, carry 4.', 'Cross: 5 × 8 + 6 × 1 + 4 = 50: write 0, carry 5.', 'Tens: 5 × 1 + 5 = 10.', 'The answer is 1008.'], answer: '1008' },
+        ],
+        extensions: [
+          { title: 'Numbers with zeros', body: 'For 40 × 23, the units and cross-products are zero, leaving 4 × 2 tens groups: 920.' },
+          { title: 'Estimate first', body: 'Round both factors before starting. For 56 × 18, 60 × 20 is about 1,200, so an answer near 1,000 is sensible.' },
+        ],
+        commonMistakes: [
+          'Forgetting the carry from the units product before calculating the cross-product.',
+          'Using only one of the two cross-products.',
+          'Putting the cross-product in the wrong place value.',
+          'Skipping an estimate and accepting an answer with an impossible size.',
+        ],
+        faqs: [
+          { question: 'Why are there three parts?', answer: 'The three parts come from the units, tens, and cross terms when each number is written as tens plus units.' },
+          { question: 'Where do carries go?', answer: 'Carry from the units part into the cross part, then carry from the cross part into the tens part.' },
+          { question: 'Does this work for larger numbers?', answer: 'It is designed for two-digit factors. Larger numbers can be split into two-digit blocks, but another method may be quicker.' },
+        ],
       },
       {
         slug: 'multiply-by-5-25-50-125',
@@ -110,6 +132,27 @@ export const categories = [
           working: '48 × 100 = 4800, then ÷4',
           answer: '1200',
         },
+        introduction:
+          'Multipliers such as 5, 25, 50, and 125 are fractions of powers of ten. Replacing them with ×10, ×100, or ×1000 turns a difficult multiplication into a shift followed by an easy division.',
+        workedExamples: [
+          { problem: '76 × 5', steps: ['Multiply by 10: 760.', 'Halve: 760 ÷ 2 = 380.'], answer: '380' },
+          { problem: '36 × 125', steps: ['Multiply by 1000: 36,000.', 'Divide by 8: 36,000 ÷ 8 = 4,500.'], answer: '4500' },
+          { problem: '84 × 50', steps: ['Multiply by 100: 8,400.', 'Halve: 8,400 ÷ 2 = 4,200.'], answer: '4200' },
+        ],
+        extensions: [
+          { title: 'Decimals', body: 'The same relationships work with decimals. For 2.4 × 25, calculate 240 ÷ 4 = 60, then restore the decimal place: 60.' },
+          { title: 'Divide instead', body: 'To divide by 5, multiply by 2 and divide by 10. For 145 ÷ 5, double 145 to 290, then move the decimal: 29.' },
+        ],
+        commonMistakes: [
+          'Dividing by 4 when the multiplier is 50 instead of dividing by 2.',
+          'Forgetting to restore decimal places after using a power of ten.',
+          'Dividing by 8 too early without first multiplying by 1000 for ×125.',
+        ],
+        faqs: [
+          { question: 'Why does multiplying by 25 mean dividing by 4?', answer: 'Because 25 is one quarter of 100, so n × 25 equals n × 100 ÷ 4.' },
+          { question: 'Which multiplier is easiest?', answer: 'Choose the relationship that creates the easiest halving. ×50 is usually ×100 then ÷2, while ×125 is ×1000 then ÷8.' },
+          { question: 'Can I use this with fractions?', answer: 'Yes. Treat the fraction carefully, apply the power-of-ten relationship, and keep track of the denominator.' },
+        ],
       },
     ],
   },
@@ -133,6 +176,27 @@ export const categories = [
           working: 'n = 6 → 6 × 7 = 42 → append 25',
           answer: '4225',
         },
+        introduction:
+          'Every whole number ending in 5 has a square ending in 25. The digits before 5 can be multiplied by the next whole number, then 25 is attached to give the exact result.',
+        workedExamples: [
+          { problem: '35²', steps: ['Drop the 5: n = 3.', 'Multiply 3 × 4 = 12.', 'Append 25: 1225.'], answer: '1225' },
+          { problem: '105²', steps: ['Drop the 5: n = 10.', 'Multiply 10 × 11 = 110.', 'Append 25: 11025.'], answer: '11025' },
+          { problem: '125²', steps: ['Drop the 5: n = 12.', 'Multiply 12 × 13 = 156.', 'Append 25: 15625.'], answer: '15625' },
+        ],
+        extensions: [
+          { title: 'Why it works', body: 'Write the number as 10n + 5. Its square is 100n² + 100n + 25, which is 100n(n + 1) + 25.' },
+          { title: 'Quick checking', body: 'The final two digits must be 25. Estimate the leading part to catch a multiplication error.' },
+        ],
+        commonMistakes: [
+          'Using n × n instead of n × (n + 1).',
+          'Appending 25 to the wrong number of place values.',
+          'Forgetting that n includes every digit before the final 5.',
+        ],
+        faqs: [
+          { question: 'Does this work for numbers ending in 5 only?', answer: 'Yes. The fixed final 25 comes from the final 5, so the shortcut does not apply unchanged to other endings.' },
+          { question: 'What is n for 205?', answer: 'n is 20. Calculate 20 × 21 = 420 and append 25 to get 42,025.' },
+          { question: 'Can I square a decimal ending in 5?', answer: 'Yes, but first account for the decimal places. The whole-number shortcut supplies the digits before restoring the decimal point.' },
+        ],
       },
       {
         slug: 'square-near-round-number',
@@ -148,6 +212,27 @@ export const categories = [
           working: 'anchor 100 → 100² = 10000, difference −2 → 10000 − 2×100×2 + 2²',
           answer: '9604',
         },
+        introduction:
+          'A number close to 10, 100, or another friendly anchor can be squared using the difference from that anchor. The identity (a + b)² = a² + 2ab + b² keeps the arithmetic small.',
+        workedExamples: [
+          { problem: '103²', steps: ['Use 100 as the anchor: difference +3.', 'Add 2 × 100 × 3 = 600 to 10,000.', 'Add 3² = 9: 10,609.'], answer: '10609' },
+          { problem: '47²', steps: ['Use 50 as the anchor: difference −3.', 'Start with 2,500 and subtract 2 × 50 × 3 = 300.', 'Add 3² = 9: 2,209.'], answer: '2209' },
+          { problem: '202²', steps: ['Use 200 as the anchor: difference +2.', 'Start with 40,000 and add 800.', 'Add 4: 40,804.'], answer: '40804' },
+        ],
+        extensions: [
+          { title: 'Choose the closest anchor', body: 'Use 10, 50, 100, or 200 depending on which makes the difference smallest and the anchor square familiar.' },
+          { title: 'Numbers below an anchor', body: 'Subtract 2ad when the number is a − d, then add d². The final adjustment is positive because a square cannot lose the difference term only.' },
+        ],
+        commonMistakes: [
+          'Forgetting the final difference squared term.',
+          'Using the wrong sign for a number below the anchor.',
+          'Calculating 2ab with the difference twice or not at all.',
+        ],
+        faqs: [
+          { question: 'Which anchor should I choose?', answer: 'Choose a nearby number whose square you know or can calculate instantly, usually a multiple of 10 or 100.' },
+          { question: 'Why is the difference squared always added?', answer: 'The expansion of (a − d)² includes +d², just as (a + d)² does.' },
+          { question: 'Can this method cube numbers?', answer: 'The same idea extends to cubes, but it has more terms. For quick mental work, use this version for squares.' },
+        ],
       },
     ],
   },
@@ -171,6 +256,27 @@ export const categories = [
           working: '256 + 100 = 356, then −2',
           answer: '354',
         },
+        introduction:
+          'Compensation makes an awkward addend friendly. Round one number to a nearby ten or hundred, add it mentally, and then subtract the small amount you added too much.',
+        workedExamples: [
+          { problem: '47 + 29', steps: ['Round 29 up to 30.', '47 + 30 = 77.', 'Pay back 1: 77 − 1 = 76.'], answer: '76' },
+          { problem: '398 + 247', steps: ['Round 398 up to 400.', '400 + 247 = 647.', 'Pay back 2: 647 − 2 = 645.'], answer: '645' },
+          { problem: '1,002 + 596', steps: ['Round 596 up to 600.', '1,002 + 600 = 1,602.', 'Pay back 4: 1,602 − 4 = 1,598.'], answer: '1598' },
+        ],
+        extensions: [
+          { title: 'Subtract with compensation', body: 'Round the number being subtracted, then return the difference. For 725 − 198, calculate 725 − 200 + 2 = 527.' },
+          { title: 'Use friendly pairs', body: 'Look for combinations that make 10, 100, or 1,000. Rearranging the addends can remove most of the mental work.' },
+        ],
+        commonMistakes: [
+          'Forgetting to subtract the amount used to round up.',
+          'Paying back the wrong difference after rounding.',
+          'Rounding in the wrong direction when subtraction needs a different adjustment.',
+        ],
+        faqs: [
+          { question: 'Why does compensation work?', answer: 'You temporarily replace a number with a nearby number, then undo exactly that change. The final total stays equal to the original problem.' },
+          { question: 'Should I round tens or hundreds?', answer: 'Choose whichever creates the smaller, easier correction. Round to hundreds for numbers close to a hundred boundary.' },
+          { question: 'Can I compensate both numbers?', answer: 'Yes. Add or subtract the corrections separately and keep a quick estimate to check the result.' },
+        ],
       },
       {
         slug: 'quick-percentages',
@@ -186,6 +292,27 @@ export const categories = [
           working: '10% = 25, 5% = 12.5, 2% = 5 → 25+12.5+5',
           answer: '42.5',
         },
+        introduction:
+          'Percentages become manageable when they are split into 10%, 5%, 1%, and other familiar chunks. Find the chunks, then add them instead of using a long formula.',
+        workedExamples: [
+          { problem: '15% of 80', steps: ['10% of 80 is 8.', '5% is half of 8: 4.', 'Add 8 + 4 = 12.'], answer: '12' },
+          { problem: '12% of 300', steps: ['10% is 30.', '2% is 1% twice: 3 + 3 = 6.', 'Add 30 + 6 = 36.'], answer: '36' },
+          { problem: '35% of 60', steps: ['30% is 18.', '5% is 3.', 'Add 18 + 3 = 21.'], answer: '21' },
+        ],
+        extensions: [
+          { title: 'Find 1% first', body: 'For 1% of a number, divide by 100. Build unusual percentages from that base, such as 13% = 10% + 3%.' },
+          { title: 'Use benchmark percentages', body: '50% is half, 25% is a quarter, and 75% is three quarters. These can be faster than chaining several 10% chunks.' },
+        ],
+        commonMistakes: [
+          'Confusing 1% with 10% and moving the decimal one place instead of two.',
+          'Adding the wrong percentage chunks.',
+          'Reporting the percentage itself instead of the amount it represents.',
+        ],
+        faqs: [
+          { question: 'How do I find 1% quickly?', answer: 'Divide the number by 100, which moves the decimal point two places to the left.' },
+          { question: 'What if the percentage is over 100%?', answer: 'Find 100% first, then add the extra percentage. For 120%, calculate the number plus 20% of the number.' },
+          { question: 'Can I use this for discounts?', answer: 'Yes. Find the discount amount, then subtract it from the original price.' },
+        ],
       },
     ],
   },
@@ -209,6 +336,27 @@ export const categories = [
           working: 'last two digits: 68 → 68 ÷ 4 = 17, whole number',
           answer: 'Yes',
         },
+        introduction:
+          'Divisibility rules let you test common factors by inspecting only a few digits. They are especially useful for checking answers and simplifying fractions under time pressure.',
+        workedExamples: [
+          { problem: 'Is 7,425 divisible by 3?', steps: ['Add the digits: 7 + 4 + 2 + 5 = 18.', '18 is divisible by 3.', 'Therefore 7,425 is divisible by 3.'], answer: 'Yes' },
+          { problem: 'Is 5,712 divisible by 8?', steps: ['Check the last three digits: 712.', '712 ÷ 8 = 89.', 'Therefore the whole number is divisible by 8.'], answer: 'Yes' },
+          { problem: 'Is 4,356 divisible by 9?', steps: ['Add the digits: 4 + 3 + 5 + 6 = 18.', '18 is divisible by 9.', 'Therefore 4,356 is divisible by 9.'], answer: 'Yes' },
+        ],
+        extensions: [
+          { title: 'Combine tests', body: 'A number divisible by both 2 and 3 is divisible by 6. Check the last digit for 2 and the digit sum for 3.' },
+          { title: 'Use the rules to simplify', body: 'Before dividing a fraction, test both numerator and denominator for common factors such as 2, 3, 5, or 9.' },
+        ],
+        commonMistakes: [
+          'Checking the whole number for the rule when only the last two or three digits matter.',
+          'Confusing divisibility by 3 with divisibility by 9.',
+          'Forgetting that divisibility by 6 requires both divisibility by 2 and by 3.',
+        ],
+        faqs: [
+          { question: 'Why do only the last digits matter for 4 and 8?', answer: 'Powers of 10 are divisible by 4 and 8, so earlier place values contribute complete groups that leave no remainder.' },
+          { question: 'How is the rule for 3 different from 9?', answer: 'Both use the digit sum, but the sum must be divisible by 3 for the first rule and by 9 for the second.' },
+          { question: 'Is every even number divisible by 6?', answer: 'No. It must also have a digit sum divisible by 3. For example, 14 is even but not divisible by 6.' },
+        ],
       },
       {
         slug: 'unit-digit-of-powers',
@@ -224,6 +372,27 @@ export const categories = [
           working: 'cycle of 7: 7,9,3,1 (length 4) → 23 mod 4 = 3 → third digit',
           answer: '3',
         },
+        introduction:
+          'The last digits of powers repeat in short cycles. Find the cycle for the base, reduce the exponent to a position in that cycle, and read off the final digit without calculating the full power.',
+        workedExamples: [
+          { problem: 'Last digit of 2¹⁰', steps: ['Cycle of 2: 2, 4, 8, 6.', '10 mod 4 = 2.', 'Take the second cycle digit: 4.'], answer: '4' },
+          { problem: 'Last digit of 3¹⁷', steps: ['Cycle of 3: 3, 9, 7, 1.', '17 mod 4 = 1.', 'Take the first cycle digit: 3.'], answer: '3' },
+          { problem: 'Last digit of 9²⁶', steps: ['Cycle of 9: 9, 1.', '26 mod 2 = 0, so use the second digit.', 'The last digit is 1.'], answer: '1' },
+        ],
+        extensions: [
+          { title: 'Handle a zero remainder', body: 'If the exponent divides evenly by the cycle length, use the final digit in the cycle rather than position zero.' },
+          { title: 'Bases ending in 0, 1, 5, or 6', body: 'These bases keep the same last digit for every positive power, so no cycle list is needed.' },
+        ],
+        commonMistakes: [
+          'Using the remainder zero as the first cycle position.',
+          'Reading the cycle from the wrong starting power.',
+          'Calculating the entire power even though only the units digit is required.',
+        ],
+        faqs: [
+          { question: 'Why do the cycles repeat?', answer: 'There are only ten possible units digits, so repeated multiplication must eventually return to a previous units digit and then cycle.' },
+          { question: 'What does a remainder of zero mean?', answer: 'It means the answer uses the last position in the cycle, not position zero.' },
+          { question: 'Do negative bases work?', answer: 'Yes. Track the sign separately, then apply the units-digit cycle to the absolute value.' },
+        ],
       },
     ],
   },

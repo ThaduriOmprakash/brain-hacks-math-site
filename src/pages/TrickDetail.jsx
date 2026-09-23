@@ -107,7 +107,7 @@ export default function TrickDetail() {
 
       {trick.faqs && (
         <section className="mt-12">
-          <h2 className="text-3xl">Questions about multiplying by 11</h2>
+          <h2 className="text-3xl">Questions about {trick.title.toLowerCase()}</h2>
           <div className="mt-5 space-y-3">
             {trick.faqs.map((faq) => (
               <details key={faq.question} className="rounded-wobbly-sm border-2 border-pencil/50 bg-white px-5 py-4">
