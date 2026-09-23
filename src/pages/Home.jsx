@@ -85,10 +85,10 @@ function CardCarousel({ items, label, renderItem }) {
       <div
         ref={viewportRef}
         onScroll={updateControls}
-        className="flex gap-6 overflow-x-auto pb-3 snap-x snap-mandatory scrollbar-none"
+        className="flex min-w-0 gap-6 overflow-x-auto pb-3 snap-x snap-mandatory scrollbar-none"
       >
         {items.map((item, index) => (
-          <div key={item.slug ?? item.title} className="shrink-0 min-w-[min(78%,20rem)] snap-start sm:min-w-[min(48%,22rem)] md:min-w-0 md:flex-1">
+          <div key={item.slug ?? item.title} className="min-w-0 shrink-0 basis-[78%] snap-start sm:basis-[48%] lg:basis-0 lg:flex-1">
             {renderItem(item, index)}
           </div>
         ))}
@@ -155,7 +155,7 @@ export default function Home() {
             items={categories}
             label="series"
             renderItem={(cat, i) => (
-              <Link to={`/tricks#${cat.slug}`}>
+              <Link to={`/tricks#${cat.slug}`} className="block h-full min-w-0">
                 <Card
                   rotate={i % 2 === 0 ? '-rotate-1' : 'rotate-1'}
                   className="h-full hover:rotate-0 transition-transform duration-100"
@@ -235,7 +235,7 @@ export default function Home() {
             items={cheatsheetPlaceholders}
             label="cheatsheets"
             renderItem={(item, index) => (
-              <Link to="/cheatsheets" aria-label={`Open cheatsheet placeholder ${index + 1}`}>
+              <Link to="/cheatsheets" className="block h-full min-w-0" aria-label={`Open cheatsheet placeholder ${index + 1}`}>
                 <Card
                   rotate={index % 2 === 0 ? '-rotate-1' : 'rotate-1'}
                   className="min-h-48 hover:rotate-0 transition-transform duration-100"
@@ -257,7 +257,7 @@ export default function Home() {
             items={handwrittenPdfPlaceholders}
             label="handwritten PDFs"
             renderItem={(item, index) => (
-              <Link to="/handwritten-pdfs" aria-label={`Open handwritten PDF placeholder ${index + 1}`}>
+              <Link to="/handwritten-pdfs" className="block h-full min-w-0" aria-label={`Open handwritten PDF placeholder ${index + 1}`}>
                 <Card
                   tone="postit"
                   rotate={index % 2 === 0 ? 'rotate-1' : '-rotate-1'}
@@ -271,11 +271,11 @@ export default function Home() {
 
       {/* Blog preview */}
       <section className="py-12 md:py-16">
-        <div className="flex items-end justify-between">
+        <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between">
           <h2 className="text-3xl md:text-4xl -rotate-1">From the notebook</h2>
           <Link
             to="/blog"
-            className="hidden sm:inline text-pencil/70 underline decoration-wavy decoration-2 underline-offset-4 hover:text-marker"
+            className="text-pencil/70 underline decoration-wavy decoration-2 underline-offset-4 hover:text-marker"
           >
             All posts
           </Link>
@@ -285,8 +285,8 @@ export default function Home() {
             items={posts}
             label="notebook posts"
             renderItem={(post) => (
-              <Link to={`/blog/${post.slug}`}>
-                <Card className="h-full hover:shadow-[6px_6px_0px_0px_#2d2d2d] transition-shadow duration-100">
+              <Link to={`/blog/${post.slug}`} className="block h-full min-w-0">
+                <Card className="min-h-56 h-full hover:shadow-[6px_6px_0px_0px_#2d2d2d] transition-shadow duration-100">
                   <Badge tone="white" className="text-xs">
                     {post.tag}
                   </Badge>
