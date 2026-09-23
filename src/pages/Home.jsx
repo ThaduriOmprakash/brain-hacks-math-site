@@ -10,6 +10,20 @@ import { posts } from '../data/blog.js'
 
 const featured = allTricks.find((t) => t.slug === 'square-ending-in-5')
 
+const cheatsheetPlaceholders = [
+  { slug: 'cheatsheet-1' },
+  { slug: 'cheatsheet-2' },
+  { slug: 'cheatsheet-3' },
+  { slug: 'cheatsheet-4' },
+]
+
+const handwrittenPdfPlaceholders = [
+  { slug: 'handwritten-pdf-1' },
+  { slug: 'handwritten-pdf-2' },
+  { slug: 'handwritten-pdf-3' },
+  { slug: 'handwritten-pdf-4' },
+]
+
 function CarouselControls({ onPrevious, onNext, canGoPrevious, canGoNext, label }) {
   const buttonClass =
     'grid h-10 w-10 place-items-center rounded-full border-2 border-pencil bg-paper transition-colors hover:bg-postit disabled:cursor-not-allowed disabled:opacity-35'
@@ -207,6 +221,51 @@ export default function Home() {
             Take the quiz
           </Button>
         </Card>
+      </section>
+
+      {/* Cheatsheets */}
+      <section className="py-12 md:py-16">
+        <h2 className="text-3xl md:text-4xl rotate-1">Cheatsheets</h2>
+        <p className="mt-2 text-pencil/70 max-w-[50ch]">
+          Quick-reference sheets for focused revision and last-minute practice.
+        </p>
+        <div className="mt-8">
+          <CardCarousel
+            items={cheatsheetPlaceholders}
+            label="cheatsheets"
+            renderItem={(item, index) => (
+              <Link to="/cheatsheets" aria-label={`Open cheatsheet placeholder ${index + 1}`}>
+                <Card
+                  rotate={index % 2 === 0 ? '-rotate-1' : 'rotate-1'}
+                  className="min-h-48 hover:rotate-0 transition-transform duration-100"
+                />
+              </Link>
+            )}
+          />
+        </div>
+      </section>
+
+      {/* Handwritten PDFs */}
+      <section className="py-12 md:py-16">
+        <h2 className="text-3xl md:text-4xl -rotate-1">Handwritten PDFs</h2>
+        <p className="mt-2 text-pencil/70 max-w-[50ch]">
+          Handwritten revision material organised by topic and exam.
+        </p>
+        <div className="mt-8">
+          <CardCarousel
+            items={handwrittenPdfPlaceholders}
+            label="handwritten PDFs"
+            renderItem={(item, index) => (
+              <Link to="/handwritten-pdfs" aria-label={`Open handwritten PDF placeholder ${index + 1}`}>
+                <Card
+                  tone="postit"
+                  rotate={index % 2 === 0 ? 'rotate-1' : '-rotate-1'}
+                  className="min-h-48 hover:rotate-0 transition-transform duration-100"
+                />
+              </Link>
+            )}
+          />
+        </div>
       </section>
 
       {/* Blog preview */}
