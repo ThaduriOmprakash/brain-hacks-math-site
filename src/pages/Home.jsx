@@ -116,18 +116,18 @@ export default function Home() {
       {/* Hero */}
       <section className="relative py-16 md:py-24 grid md:grid-cols-[1.2fr_0.8fr] gap-10 items-center">
         <div>
-          <Badge className="mb-6">50+ tricks, zero calculator</Badge>
+          <Badge className="mb-6">Maths + Science, made simple</Badge>
           <h1 className="text-5xl md:text-6xl -rotate-1">
-            Maths, minus the calculator<span className="inline-block rotate-12 text-marker">!</span>
+            Learn beyond the classroom<span className="inline-block rotate-12 text-marker">!</span>
           </h1>
           <p className="mt-6 text-lg md:text-xl text-pencil/80 max-w-[46ch]">
-            Learn the mental shortcuts real fast-calculators use, practice them until they're
-            reflexes, and watch two-digit multiplication stop being scary.
+            Master maths tricks, understand science concepts and build knowledge with clear
+            explanations, practical examples and memorable practice.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button to="/tricks">Start with a trick</Button>
-            <Button to="/quiz" variant="secondary">
-              Try today's quiz
+            <Button to="/tricks">Explore maths</Button>
+            <Button to="/science" variant="secondary">
+              Explore science
             </Button>
           </div>
         </div>

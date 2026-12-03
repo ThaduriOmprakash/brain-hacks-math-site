@@ -4,7 +4,8 @@ import { NavLink } from 'react-router-dom'
 import Button from './ui/Button.jsx'
 
 const links = [
-  { to: '/tricks', label: 'Tricks' },
+  { to: '/tricks', label: 'Maths' },
+  { to: '/science', label: 'Science' },
   { to: '/cheatsheets', label: 'Cheatsheets' },
   { to: '/handwritten-pdfs', label: 'Handwritten PDFs' },
   { to: '/blog', label: 'Blog' },

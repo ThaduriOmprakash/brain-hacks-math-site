@@ -16,6 +16,7 @@ import Privacy from './pages/Privacy.jsx'
 import Terms from './pages/Terms.jsx'
 import NotFound from './pages/NotFound.jsx'
 import ScrollReveal from './components/ScrollReveal.jsx'
+import Science from './pages/Science.jsx'
 
 export default function App() {
   useEffect(() => {
@@ -68,6 +69,7 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/science" element={<Science />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
