@@ -9,7 +9,7 @@ export default function Terms() {
         path="/terms"
       />
       <h1 className="text-4xl md:text-5xl -rotate-1">Terms of Use</h1>
-      <p className="mt-3 text-pencil/60">Last updated: September 10, 2026</p>
+      <p className="mt-3 text-pencil/60">Last updated: December 3, 2026</p>
       <div className="mt-8 space-y-6 text-lg leading-relaxed text-pencil/90">
         <section>
           <h2 className="text-2xl">Educational content</h2>
@@ -26,6 +26,10 @@ export default function Terms() {
         <section>
           <h2 className="text-2xl">Changes</h2>
           <p className="mt-2">We may update the site and these terms as the project grows. Continued use of the site after an update means you accept the revised terms.</p>
+        </section>
+        <section>
+          <h2 className="text-2xl">Digital purchases</h2>
+          <p className="mt-2">Digital products are licensed for personal educational use unless a product states otherwise. Access or download delivery is provided after successful payment verification. Refund eligibility is described in the <a className="underline underline-offset-4" href="/refund-policy">Refund Policy</a>.</p>
         </section>
       </div>
     </div>

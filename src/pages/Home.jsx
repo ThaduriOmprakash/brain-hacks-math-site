@@ -5,10 +5,11 @@ import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
 import Badge from '../components/ui/Badge.jsx'
 import SEO from '../components/SEO.jsx'
-import { categories, allTricks } from '../data/tricks.js'
+import { categories } from '../data/tricks.js'
 import { posts } from '../data/blog.js'
+import { scienceCategories } from '../data/science.js'
 
-const featured = allTricks.find((t) => t.slug === 'square-ending-in-5')
+const featuredScience = scienceCategories[0]?.topics[1]
 
 const cheatsheetPlaceholders = [
   { slug: 'cheatsheet-1' },
@@ -175,36 +176,36 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured trick */}
-      {featured && (
+      {/* Science spotlight */}
+      {featuredScience && (
         <section className="py-12 md:py-16">
           <Card decoration="tack" rotate="-rotate-1" className="md:p-10">
             <Badge tone="white" className="mb-4">
-              Trick of the week
+              Science spotlight
             </Badge>
-            <h2 className="text-3xl md:text-4xl">{featured.title}</h2>
-            <p className="mt-3 text-lg text-pencil/80">{featured.summary}</p>
+            <h2 className="text-3xl md:text-4xl">{featuredScience.title}</h2>
+            <p className="mt-3 text-lg text-pencil/80">{featuredScience.summary}</p>
 
             <div className="mt-6 grid md:grid-cols-[1fr_auto_1fr] gap-4 items-center">
               <div className="border-2 border-dashed border-pencil/40 rounded-wobbly-sm p-4">
-                <p className="text-sm text-pencil/60">Problem</p>
-                <p className="font-heading text-2xl mt-1">{featured.example.problem}</p>
+                <p className="text-sm text-pencil/60">Key idea</p>
+                <p className="font-heading text-2xl mt-1">Force changes motion</p>
               </div>
               <span aria-hidden="true" className="justify-self-center font-heading text-2xl text-ballpoint">
                 →
               </span>
               <div className="border-2 border-pencil rounded-wobbly-sm p-4 bg-postit">
-                <p className="text-sm text-pencil/60">Answer</p>
-                <p className="font-heading text-2xl mt-1">{featured.example.answer}</p>
+                <p className="text-sm text-pencil/60">Remember</p>
+                <p className="font-heading text-2xl mt-1">{featuredScience.example}</p>
               </div>
             </div>
 
             <Button
-              to={`/tricks/${featured.categorySlug}/${featured.slug}`}
+              to="/science#physics"
               variant="secondary"
               className="mt-6 h-10 px-4 text-base"
             >
-              See the full steps
+              Explore science
             </Button>
           </Card>
         </section>

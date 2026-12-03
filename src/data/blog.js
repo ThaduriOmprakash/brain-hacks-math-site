@@ -53,7 +53,6 @@ export const posts = [
       "People tend to treat mental math like a talent you either have or don't. It isn't - it's closer to a language, built through repetition until the patterns fire automatically instead of needing to be worked out.",
       'The daily quiz on this site is deliberately short. Five minutes of focused practice, done every day, beats an hour-long cram session once a week. The tricks need to move from something you consciously apply to something you just do.',
       'Use a simple three-part routine. Spend two minutes reviewing one pattern, two minutes solving fresh examples without looking at the steps, and one minute checking mistakes. That last minute matters because an error is useful only after you understand where your reasoning changed direction.',
-      "Track a rough sense of your speed over the first couple of weeks and you'll notice the same problems that used to take ten seconds start taking three. That's the whole goal: reliable recall, not a dramatic one-day breakthrough.",
     ],
   },
   {

@@ -1,4 +1,3 @@
-import { useEffect } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
@@ -18,40 +17,9 @@ import ScrollReveal from './components/ScrollReveal.jsx'
 import Science from './pages/Science.jsx'
 import Purchase from './pages/Purchase.jsx'
 import ProductDetail from './pages/ProductDetail.jsx'
+import RefundPolicy from './pages/RefundPolicy.jsx'
 
 export default function App() {
-  useEffect(() => {
-    const blockBrowserActions = (event) => {
-      const key = event.key.toLowerCase()
-      const modified = event.ctrlKey || event.metaKey
-
-      if (
-        event.type === 'contextmenu' ||
-        event.type === 'copy' ||
-        event.type === 'cut' ||
-        event.type === 'dragstart' ||
-        event.key === 'PrintScreen' ||
-        (modified && ['c', 's', 'u', 'p'].includes(key))
-      ) {
-        event.preventDefault()
-      }
-    }
-
-    document.addEventListener('contextmenu', blockBrowserActions)
-    document.addEventListener('copy', blockBrowserActions)
-    document.addEventListener('cut', blockBrowserActions)
-    document.addEventListener('dragstart', blockBrowserActions)
-    document.addEventListener('keydown', blockBrowserActions)
-
-    return () => {
-      document.removeEventListener('contextmenu', blockBrowserActions)
-      document.removeEventListener('copy', blockBrowserActions)
-      document.removeEventListener('cut', blockBrowserActions)
-      document.removeEventListener('dragstart', blockBrowserActions)
-      document.removeEventListener('keydown', blockBrowserActions)
-    }
-  }, [])
-
   return (
     <div className="min-h-screen flex flex-col content-protected">
       <Navbar />
@@ -72,6 +40,7 @@ export default function App() {
             <Route path="/science" element={<Science />} />
             <Route path="/purchase" element={<Purchase />} />
             <Route path="/purchase/:slug" element={<ProductDetail />} />
+            <Route path="/refund-policy" element={<RefundPolicy />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>

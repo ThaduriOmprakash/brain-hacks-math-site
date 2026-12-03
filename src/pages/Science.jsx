@@ -18,7 +18,7 @@ export default function Science() {
       </p>
 
       <div className="mt-14 space-y-14">
-        {scienceCategories.map((category, categoryIndex) => (
+        {scienceCategories.map((category) => (
           <section key={category.slug} id={category.slug} className="scroll-mt-8">
             <div className="flex items-center gap-3">
               <span

@@ -17,7 +17,7 @@ const variants = {
  * Hand-drawn wobbly button. Renders a <Link> when `to` is given, else a <button>.
  */
 const Button = forwardRef(function Button(
-  { as, to, href, variant = 'primary', className = '', children, ...props },
+  { to, href, variant = 'primary', className = '', children, ...props },
   ref
 ) {
   const classes = `${base} ${variants[variant]} rounded-wobbly text-lg md:text-xl ${className}`

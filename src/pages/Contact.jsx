@@ -15,7 +15,7 @@ export default function Contact() {
           to hear from you.
         </p>
         <p>
-          Email <a className="underline underline-offset-4" href="mailto:hello@brainhacksmath.com">hello@brainhacksmath.com</a> and
+          Email <a className="underline underline-offset-4" href="mailto:hello@learnbeyondbooks.com">hello@learnbeyondbooks.com</a> and
           include the page URL when your message is about a specific lesson.
         </p>
         <p className="text-base text-pencil/70">

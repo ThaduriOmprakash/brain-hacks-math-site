@@ -9,7 +9,7 @@ export default function Privacy() {
         path="/privacy"
       />
       <h1 className="text-4xl md:text-5xl -rotate-1">Privacy Policy</h1>
-      <p className="mt-3 text-pencil/60">Last updated: September 10, 2026</p>
+      <p className="mt-3 text-pencil/60">Last updated: December 3, 2026</p>
       <div className="mt-8 space-y-6 text-lg leading-relaxed text-pencil/90">
         <section>
           <h2 className="text-2xl">Information we collect</h2>
@@ -24,8 +24,12 @@ export default function Privacy() {
           <p className="mt-2">Third-party services, including advertising providers, may use cookies or similar technologies. You can manage cookies through your browser settings. Where required, the site will request consent before using non-essential cookies.</p>
         </section>
         <section>
+          <h2 className="text-2xl">Payments and download records</h2>
+          <p className="mt-2">Payments are processed by Razorpay. Learn Beyond Books may receive order, payment, product and limited contact details needed to verify a purchase and provide a digital download. Complete card and banking credentials are not stored on this website.</p>
+        </section>
+        <section>
           <h2 className="text-2xl">Contact</h2>
-          <p className="mt-2">For privacy questions, contact hello@brainhacksmath.com. This policy should be updated whenever the site adds analytics, advertising, forms, email subscriptions, or other data collection.</p>
+          <p className="mt-2">For privacy questions, contact hello@learnbeyondbooks.com. This policy should be updated whenever the site adds analytics, advertising, forms, email subscriptions, or other data collection.</p>
         </section>
       </div>
     </div>

@@ -77,7 +77,9 @@ export default function Purchase() {
 
             <div className="mt-5 flex items-end justify-between gap-3 border-t-2 border-dashed border-pencil/20 pt-4">
               <div>
-                <span className="text-sm text-pencil/50 line-through">₹{product.originalPrice}</span>
+                {product.originalPrice && product.originalPrice > product.price && (
+                  <span className="text-sm text-pencil/50 line-through">₹{product.originalPrice}</span>
+                )}
                 <p className="font-heading text-3xl text-ballpoint">₹{product.price}</p>
               </div>
               <Link

@@ -8,8 +8,6 @@ const links = [
   { to: '/science', label: 'Science' },
   { to: '/cheatsheets', label: 'Cheatsheets' },
   { to: '/handwritten-pdfs', label: 'Handwritten PDFs' },
-  { to: '/blog', label: 'Blog' },
-  { to: '/purchase', label: 'Purchase' },
 ]
 
 export default function Navbar() {

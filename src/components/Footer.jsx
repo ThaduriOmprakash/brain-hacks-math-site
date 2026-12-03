@@ -68,6 +68,9 @@ export default function Footer() {
         <Link to="/terms" className="underline decoration-transparent underline-offset-4 hover:decoration-pencil">
           Terms of Use
         </Link>
+        <Link to="/refund-policy" className="underline decoration-transparent underline-offset-4 hover:decoration-pencil">
+          Refund Policy
+        </Link>
       </div>
       <p className="mt-12 text-center text-sm text-pencil/50">
         © {new Date().getFullYear()} Learn Beyond Books. Made with 🖤

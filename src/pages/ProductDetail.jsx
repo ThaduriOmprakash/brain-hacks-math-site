@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import Card from '../components/ui/Card.jsx'
 import Badge from '../components/ui/Badge.jsx'
@@ -8,6 +9,61 @@ import { findProduct } from '../data/products.js'
 export default function ProductDetail() {
   const { slug } = useParams()
   const product = findProduct(slug)
+
+  const [paymentStatus, setPaymentStatus] = useState('idle')
+  const [downloadUrl, setDownloadUrl] = useState('')
+
+  async function startCheckout() {
+    if (!product) return
+    setPaymentStatus('loading')
+
+    try {
+      const orderResponse = await fetch('/api/create-order', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ productSlug: product.slug }),
+      })
+      const order = await orderResponse.json()
+      if (!orderResponse.ok) throw new Error(order.error || 'Could not start checkout')
+
+      if (!window.Razorpay) {
+        await new Promise((resolve, reject) => {
+          const script = document.createElement('script')
+          script.src = 'https://checkout.razorpay.com/v1/checkout.js'
+          script.onload = resolve
+          script.onerror = () => reject(new Error('Could not load Razorpay'))
+          document.body.appendChild(script)
+        })
+      }
+
+      const checkout = new window.Razorpay({
+        key: order.keyId,
+        amount: order.amount,
+        currency: order.currency,
+        name: 'Learn Beyond Books',
+        description: product.title,
+        order_id: order.orderId,
+        handler: async (payment) => {
+          setPaymentStatus('verifying')
+          const verifyResponse = await fetch('/api/verify-payment', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...payment, productSlug: product.slug }),
+          })
+          const verified = await verifyResponse.json()
+          if (!verifyResponse.ok) throw new Error(verified.error || 'Payment verification failed')
+          setDownloadUrl(verified.downloadUrl)
+          setPaymentStatus('success')
+        },
+        modal: { ondismiss: () => setPaymentStatus('idle') },
+        theme: { color: '#ff5d73' },
+      })
+      checkout.open()
+    } catch (error) {
+      console.error(error)
+      setPaymentStatus('error')
+    }
+  }
 
   if (!product) {
     return (
@@ -25,6 +81,8 @@ export default function ProductDetail() {
         title={`${product.title} | Learn Beyond Books`}
         description={product.shortDescription}
         path={`/purchase/${product.slug}`}
+        image={product.image || '/icons.svg'}
+        type="product"
       />
 
       <Link to="/purchase" className="inline-block mb-8 text-pencil/70 underline decoration-wavy underline-offset-4">
@@ -60,14 +118,35 @@ export default function ProductDetail() {
           <Card className="mt-7">
             <p className="text-sm text-pencil/50">Digital product</p>
             <div className="mt-2 flex items-end gap-3">
-              <span className="text-base text-pencil/50 line-through">₹{product.originalPrice}</span>
+              {product.originalPrice && product.originalPrice > product.price && (
+                <span className="text-base text-pencil/50 line-through">₹{product.originalPrice}</span>
+              )}
               <span className="font-heading text-5xl text-ballpoint">₹{product.price}</span>
             </div>
-            <Button href="mailto:hello@learnbeyondbooks.com?subject=Purchase enquiry" className="mt-6 w-full">
-              Enquire to buy
+            <Button
+              onClick={startCheckout}
+              className="mt-6 w-full"
+              disabled={paymentStatus === 'loading' || paymentStatus === 'verifying'}
+            >
+              {paymentStatus === 'loading'
+                ? 'Preparing checkout...'
+                : paymentStatus === 'verifying'
+                  ? 'Verifying payment...'
+                  : 'Buy now'}
             </Button>
+            {paymentStatus === 'success' && downloadUrl && (
+              <a
+                href={downloadUrl}
+                className="mt-4 inline-flex w-full items-center justify-center border-2 border-pencil bg-postit px-4 py-3 font-heading text-xl"
+              >
+                Download your purchase
+              </a>
+            )}
+            {paymentStatus === 'error' && (
+              <p className="mt-3 text-center text-sm text-marker">Checkout could not be started. Please try again.</p>
+            )}
             <p className="mt-3 text-center text-xs text-pencil/50">
-              Instant digital delivery will be available after checkout is added.
+              Secure Razorpay checkout · Download available after payment verification
             </p>
           </Card>
         </div>

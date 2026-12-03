@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/api/download/:token", "destination": "/api/download?token=:token" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
