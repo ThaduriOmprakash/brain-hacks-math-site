@@ -9,7 +9,6 @@ import HandwrittenPdfs from './pages/HandwrittenPdfs.jsx'
 import TrickDetail from './pages/TrickDetail.jsx'
 import Blog from './pages/Blog.jsx'
 import BlogPost from './pages/BlogPost.jsx'
-import Quiz from './pages/Quiz.jsx'
 import About from './pages/About.jsx'
 import Contact from './pages/Contact.jsx'
 import Privacy from './pages/Privacy.jsx'
@@ -66,7 +65,6 @@ export default function App() {
             <Route path="/tricks/:category/:trick" element={<TrickDetail />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/blog/:slug" element={<BlogPost />} />
-            <Route path="/quiz" element={<Quiz />} />
             <Route path="/about" element={<About />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />

@@ -10,10 +10,10 @@ const columns = [
     ],
   },
   {
-    title: 'Practice',
+    title: 'Store',
     links: [
-      { label: 'Daily quiz', to: '/quiz' },
-      { label: 'Exam maths', to: '/tricks#exam-maths' },
+      { label: 'All products', to: '/purchase' },
+      { label: 'Science lessons', to: '/science' },
       { label: 'Handwritten PDFs', to: '/handwritten-pdfs' },
     ],
   },

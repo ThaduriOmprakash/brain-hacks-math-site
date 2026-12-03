@@ -120,7 +120,7 @@ export default function TrickDetail() {
       )}
 
       <div className="mt-10 flex flex-wrap gap-4">
-        <Button to="/quiz">Practice this in the quiz</Button>
+        <Button to="/purchase">Explore digital products</Button>
         <Button to="/tricks" variant="secondary">
           More tricks
         </Button>

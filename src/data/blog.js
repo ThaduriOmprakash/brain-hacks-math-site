@@ -9,7 +9,7 @@ export const posts = [
     imageAlt: 'Notebook, coffee, and laptop on a desk ready for study',
     relatedLinks: [
       { label: 'Practise multiplication tricks', to: '/tricks#multiplication' },
-      { label: 'Try the daily quiz', to: '/quiz' },
+      { label: 'Explore digital products', to: '/purchase' },
     ],
     body: [
       "Every phone has a calculator now, so it's a fair question: why bother training your head to do the same job? The honest answer isn't nostalgia - it's error-checking. A calculator only tells you the number you typed into it multiplied correctly. It can't tell you that you fat-fingered a digit, misread a decimal point, or entered the wrong operation entirely.",
@@ -46,7 +46,7 @@ export const posts = [
     image: 'https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&w=1200&q=80',
     imageAlt: 'Person studying at a desk with a notebook',
     relatedLinks: [
-      { label: 'Take a short mental math quiz', to: '/quiz' },
+      { label: 'Browse the study tools', to: '/purchase' },
       { label: 'Start with multiplication mastery', to: '/tricks#multiplication' },
     ],
     body: [
@@ -104,7 +104,7 @@ export const posts = [
     imageAlt: 'Open notebook and pen on a study desk',
     relatedLinks: [
       { label: 'Browse exam maths shortcuts', to: '/tricks#exam-maths' },
-      { label: 'Try a timed quiz', to: '/quiz' },
+      { label: 'Explore exam products', to: '/purchase' },
     ],
     body: [
       'Exam speed is not just about doing every operation faster. It comes from recognising the kind of problem, choosing a short route, and checking the answer without starting over. A repeatable process protects you when the clock becomes distracting.',

@@ -9,7 +9,6 @@ const links = [
   { to: '/cheatsheets', label: 'Cheatsheets' },
   { to: '/handwritten-pdfs', label: 'Handwritten PDFs' },
   { to: '/blog', label: 'Blog' },
-  { to: '/quiz', label: 'Quiz' },
   { to: '/purchase', label: 'Purchase' },
 ]
 
@@ -64,8 +63,8 @@ export default function Navbar() {
           </NavLink>
         ))}
 
-        <Button to="/quiz" variant="primary" onClick={closeMenu} className="h-10 px-4 text-base sm:inline-flex">
-          Practice now
+        <Button to="/purchase" variant="primary" onClick={closeMenu} className="h-10 px-4 text-base sm:inline-flex">
+          Purchase
         </Button>
       </nav>
     </header>

@@ -5,8 +5,8 @@ export default function About() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       <SEO
-        title="About Learn Beyond Books | Mental Math Learning"
-        description="Learn why Learn Beyond Books exists and how its mental math tricks, examples, and quizzes are designed for practical practice."
+        title="About Learn Beyond Books | Maths and Science Learning"
+        description="Learn why Learn Beyond Books exists and how its maths and science lessons are designed for clear, practical learning."
         path="/about"
       />
       <h1 className="text-4xl md:text-5xl -rotate-1">About Learn Beyond Books</h1>
@@ -23,7 +23,7 @@ export default function About() {
         <p>
           Start with the <Link className="underline underline-offset-4" to="/tricks">math trick series</Link>,
           read the <Link className="underline underline-offset-4" to="/blog">notebook articles</Link>,
-          or test yourself with the <Link className="underline underline-offset-4" to="/quiz">daily quiz</Link>.
+          or explore the <Link className="underline underline-offset-4" to="/purchase">digital learning store</Link>.
         </p>
       </div>
     </div>

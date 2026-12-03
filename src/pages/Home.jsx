@@ -210,20 +210,6 @@ export default function Home() {
         </section>
       )}
 
-      {/* Quiz teaser */}
-      <section className="py-12 md:py-16">
-        <Card tone="postit" rotate="rotate-1" className="text-center md:p-12">
-          <h2 className="text-3xl md:text-4xl">Think you've got it? Prove it.</h2>
-          <p className="mt-3 text-pencil/80 max-w-[50ch] mx-auto">
-            A short, timed set of problems pulled straight from the tricks above. No pen and
-            paper allowed.
-          </p>
-          <Button to="/quiz" className="mt-6">
-            Take the quiz
-          </Button>
-        </Card>
-      </section>
-
       {/* Cheatsheets */}
       <section className="py-12 md:py-16">
         <h2 className="text-3xl md:text-4xl rotate-1">Cheatsheets</h2>

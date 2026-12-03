@@ -13,7 +13,7 @@ export default function Privacy() {
       <div className="mt-8 space-y-6 text-lg leading-relaxed text-pencil/90">
         <section>
           <h2 className="text-2xl">Information we collect</h2>
-          <p className="mt-2">Learn Beyond Books does not require an account to read lessons or use the quiz. If you contact us, we receive the information you choose to include in your message, such as your email address and question.</p>
+          <p className="mt-2">Learn Beyond Books does not require an account to read lessons or browse digital products. If you contact us, we receive the information you choose to include in your message, such as your email address and question.</p>
         </section>
         <section>
           <h2 className="text-2xl">Usage information</h2>
