@@ -8,7 +8,7 @@ export default function Tricks() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">
       <SEO
-        title="Mental Math Tricks by Series | Brain Hacks Math"
+        title="Math Tricks by Series | Learn Beyond Books"
         description="Browse mental math tricks for multiplication, squares and cubes, fast arithmetic, and exam maths."
         path="/tricks"
       />

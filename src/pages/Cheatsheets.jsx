@@ -6,7 +6,7 @@ export default function Cheatsheets() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">
       <SEO
-        title="Mental Math Cheatsheets | Brain Hacks Math"
+        title="Maths Cheatsheets | Learn Beyond Books"
         description="Keep the best mental math shortcuts in one place with quick-reference cheatsheets for multiplication, squares, percentages, and exams."
         path="/cheatsheets"
       />

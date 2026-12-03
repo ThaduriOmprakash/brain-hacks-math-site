@@ -8,7 +8,7 @@ export default function Blog() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       <SEO
-        title="Mental Math Articles and Practice Advice | Brain Hacks Math"
+        title="Learning Articles and Practice Advice | Learn Beyond Books"
         description="Read practical articles about mental math, calculation shortcuts, and building a daily practice habit."
         path="/blog"
       />

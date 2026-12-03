@@ -73,7 +73,7 @@ export default function Quiz() {
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">
       <SEO
-        title="Daily Mental Math Quiz | Brain Hacks Math"
+        title="Daily Learning Quiz | Learn Beyond Books"
         description="Test your mental math skills with a short quiz covering multiplication, squares, percentages, and calculation shortcuts."
         path="/quiz"
       />

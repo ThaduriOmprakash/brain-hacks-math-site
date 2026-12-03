@@ -28,7 +28,7 @@ export default function Navbar() {
         >
           ∑
         </span>
-        <span className="font-heading text-xl sm:text-2xl">Brain Hacks Math</span>
+        <span className="font-heading text-xl sm:text-2xl">Learn Beyond Books</span>
       </NavLink>
 
       <button

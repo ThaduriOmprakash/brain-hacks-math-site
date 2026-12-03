@@ -12,7 +12,7 @@ export default function BlogPost() {
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">
       <SEO
-        title={`${post.title} | Brain Hacks Math`}
+        title={`${post.title} | Learn Beyond Books`}
         description={post.excerpt}
         path={`/blog/${post.slug}`}
       />

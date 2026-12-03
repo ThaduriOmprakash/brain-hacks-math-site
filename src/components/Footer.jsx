@@ -32,13 +32,13 @@ export default function Footer() {
     <footer className="max-w-5xl mx-auto px-6 py-16 mt-12 border-t-2 border-dashed border-pencil/40">
       <div className="grid grid-cols-2 md:grid-cols-4 gap-10">
         <div className="col-span-2 md:col-span-1">
-          <span className="font-heading text-2xl">Brain Hacks Math</span>
+          <span className="font-heading text-2xl">Learn Beyond Books</span>
           <p className="mt-3 text-pencil/70 max-w-[24ch] leading-relaxed">
-            MATH MADE EASY
+            MATH &amp; SCIENCE MADE SIMPLE
             <br />
-            TRICKS THAT STICK
+            IDEAS THAT STICK
             <br />
-            SKILLS FOR LIFE
+            KNOWLEDGE FOR LIFE
           </p>
         </div>
         {columns.map((col) => (
@@ -70,7 +70,7 @@ export default function Footer() {
         </Link>
       </div>
       <p className="mt-12 text-center text-sm text-pencil/50">
-        © {new Date().getFullYear()} Brain Hacks Math. Made with 🖤
+        © {new Date().getFullYear()} Learn Beyond Books. Made with 🖤
       </p>
     </footer>
   )

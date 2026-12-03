@@ -110,8 +110,8 @@ export default function Home() {
   return (
     <div className="max-w-5xl mx-auto px-6">
       <SEO
-        title="Brain Hacks Math | Mental Math Tricks and Practice"
-        description="Learn mental math shortcuts for multiplication, squares, percentages, and exam maths. Practice until the patterns become reflexes."
+        title="Learn Beyond Books | Maths and Science Made Simple"
+        description="Learn maths and science through clear explanations, practical examples, and useful practice tools."
       />
       {/* Hero */}
       <section className="relative py-16 md:py-24 grid md:grid-cols-[1.2fr_0.8fr] gap-10 items-center">

@@ -4,8 +4,8 @@ export default function Privacy() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       <SEO
-        title="Privacy Policy | Brain Hacks Math"
-        description="Read the Brain Hacks Math privacy policy and learn how information may be handled when you use the site."
+        title="Privacy Policy | Learn Beyond Books"
+        description="Read the Learn Beyond Books privacy policy and learn how information may be handled when you use the site."
         path="/privacy"
       />
       <h1 className="text-4xl md:text-5xl -rotate-1">Privacy Policy</h1>
@@ -13,7 +13,7 @@ export default function Privacy() {
       <div className="mt-8 space-y-6 text-lg leading-relaxed text-pencil/90">
         <section>
           <h2 className="text-2xl">Information we collect</h2>
-          <p className="mt-2">Brain Hacks Math does not require an account to read lessons or use the quiz. If you contact us, we receive the information you choose to include in your message, such as your email address and question.</p>
+          <p className="mt-2">Learn Beyond Books does not require an account to read lessons or use the quiz. If you contact us, we receive the information you choose to include in your message, such as your email address and question.</p>
         </section>
         <section>
           <h2 className="text-2xl">Usage information</h2>

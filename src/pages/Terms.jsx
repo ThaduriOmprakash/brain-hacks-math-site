@@ -4,8 +4,8 @@ export default function Terms() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       <SEO
-        title="Terms of Use | Brain Hacks Math"
-        description="Read the terms for using Brain Hacks Math lessons, articles, and practice tools."
+        title="Terms of Use | Learn Beyond Books"
+        description="Read the terms for using Learn Beyond Books lessons, articles, and practice tools."
         path="/terms"
       />
       <h1 className="text-4xl md:text-5xl -rotate-1">Terms of Use</h1>
@@ -13,7 +13,7 @@ export default function Terms() {
       <div className="mt-8 space-y-6 text-lg leading-relaxed text-pencil/90">
         <section>
           <h2 className="text-2xl">Educational content</h2>
-          <p className="mt-2">Brain Hacks Math provides general educational information and practice activities. Check important calculations independently and use professional advice where a decision requires it.</p>
+          <p className="mt-2">Learn Beyond Books provides general educational information and practice activities. Check important calculations independently and use professional advice where a decision requires it.</p>
         </section>
         <section>
           <h2 className="text-2xl">Acceptable use</h2>

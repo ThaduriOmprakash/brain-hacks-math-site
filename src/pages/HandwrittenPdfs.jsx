@@ -6,7 +6,7 @@ export default function HandwrittenPdfs() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-16">
       <SEO
-        title="Handwritten Maths PDFs | Brain Hacks Math"
+        title="Handwritten Maths PDFs | Learn Beyond Books"
         description="Browse handwritten mental maths PDFs organised by topic and exam type."
         path="/handwritten-pdfs"
       />

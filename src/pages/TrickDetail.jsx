@@ -15,7 +15,7 @@ export default function TrickDetail() {
   return (
     <div className="max-w-3xl mx-auto px-6 py-16">
       <SEO
-        title={`${trick.title} | Brain Hacks Math`}
+        title={`${trick.title} | Learn Beyond Books`}
         description={`${trick.summary} Learn the method with worked examples and practice guidance.`}
         path={`/tricks/${cat.slug}/${trick.slug}`}
       />

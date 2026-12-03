@@ -4,8 +4,8 @@ export default function Contact() {
   return (
     <div className="max-w-2xl mx-auto px-6 py-16">
       <SEO
-        title="Contact Brain Hacks Math"
-        description="Contact Brain Hacks Math with questions, corrections, suggestions, or feedback about the mental math lessons."
+        title="Contact Learn Beyond Books"
+        description="Contact Learn Beyond Books with questions, corrections, suggestions, or feedback about the learning lessons."
         path="/contact"
       />
       <h1 className="text-4xl md:text-5xl -rotate-1">Contact</h1>

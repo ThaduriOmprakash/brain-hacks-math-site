@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 
 const defaultDescription =
-  'Learn fast mental math tricks, practice calculation shortcuts, and build confidence without a calculator.'
+  'Learn maths and science through clear explanations, practical examples, and useful practice tools.'
 
 function setMeta(name, content) {
   let element = document.querySelector(`meta[name="${name}"]`)

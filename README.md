@@ -1,4 +1,4 @@
-# Brain Hacks Math
+# Learn Beyond Books
 
 A React + Tailwind site for mental-math tricks, blog posts, and a practice quiz —
 built in the "Hand-Drawn" design system (wobbly borders, hard offset shadows,
