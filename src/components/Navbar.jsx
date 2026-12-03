@@ -10,6 +10,7 @@ const links = [
   { to: '/handwritten-pdfs', label: 'Handwritten PDFs' },
   { to: '/blog', label: 'Blog' },
   { to: '/quiz', label: 'Quiz' },
+  { to: '/purchase', label: 'Purchase' },
 ]
 
 export default function Navbar() {

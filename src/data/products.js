@@ -1,0 +1,98 @@
+export const products = [
+  {
+    slug: 'mental-maths-workbook',
+    title: 'Mental Maths Mastery Workbook',
+    category: 'Maths Workbook',
+    price: 299,
+    originalPrice: 499,
+    format: 'PDF workbook',
+    pages: 84,
+    image: '/products/mental-maths-workbook.jpg',
+    badge: 'Bestseller',
+    accent: 'postit',
+    shortDescription: 'A structured workbook filled with mental calculation tricks, worked examples and daily practice sheets.',
+    description:
+      'Build a faster, more confident approach to mental maths with a step-by-step workbook designed for daily practice. It combines the most useful calculation patterns with clear examples, practice sections and self-check answers.',
+    highlights: [
+      'Multiplication, squares, percentages and divisibility shortcuts',
+      'Worked examples before every practice section',
+      'Progressive exercises from beginner to advanced',
+      'Answer key and revision tracker',
+    ],
+    includes: ['84-page printable PDF', 'Daily practice sheets', 'Bonus speed drills', 'Lifetime access to updates'],
+    suitableFor: 'Students, competitive exam aspirants and parents supporting daily maths practice.',
+  },
+  {
+    slug: 'science-concept-notes',
+    title: 'Science Concept Notes Bundle',
+    category: 'Science Notes',
+    price: 399,
+    originalPrice: 649,
+    format: 'PDF notes + diagrams',
+    pages: 120,
+    image: '/products/science-concept-notes.jpg',
+    badge: 'New',
+    accent: 'white',
+    shortDescription: 'Clear, visual notes covering essential physics, chemistry and biology concepts.',
+    description:
+      'A visual learning bundle that explains important science concepts in simple language. Each topic combines short explanations, memorable diagrams, key formulas and quick revision prompts.',
+    highlights: [
+      'Physics, chemistry and biology revision notes',
+      'Colourful diagrams and concept maps',
+      'Key formulas and definitions',
+      'Quick recap questions at the end of each chapter',
+    ],
+    includes: ['120-page digital bundle', 'Physics, chemistry and biology notes', 'Printable diagram sheets', 'Quick revision checklists'],
+    suitableFor: 'School students, science learners and anyone who wants a clearer revision guide.',
+  },
+  {
+    slug: 'exam-maths-speed-kit',
+    title: 'Exam Maths Speed Kit',
+    category: 'Exam Preparation',
+    price: 249,
+    originalPrice: 399,
+    format: 'PDF + practice sheets',
+    pages: 48,
+    image: '/products/exam-maths-speed-kit.jpg',
+    badge: 'Popular',
+    accent: 'postit',
+    shortDescription: 'Fast calculation strategies and timed drills for pressure-free exam practice.',
+    description:
+      'Learn the calculation patterns that save time under exam pressure. This compact speed kit focuses on fast arithmetic, estimation, divisibility, percentages and timed mixed practice.',
+    highlights: [
+      'Exam-focused mental calculation methods',
+      'Timed speed drills',
+      'Estimation and checking strategies',
+      'Mixed practice with worked solutions',
+    ],
+    includes: ['48-page exam guide', '10 timed practice sets', 'Answer explanations', 'Error tracking sheet'],
+    suitableFor: 'Students preparing for school exams, entrance tests and competitive assessments.',
+  },
+  {
+    slug: 'study-planner-pack',
+    title: 'Printable Study Planner Pack',
+    category: 'Learning Planner',
+    price: 149,
+    originalPrice: 249,
+    format: 'Printable PDF',
+    pages: 32,
+    image: '/products/study-planner-pack.jpg',
+    badge: 'Digital download',
+    accent: 'white',
+    shortDescription: 'A complete planning pack for building consistent maths and science study habits.',
+    description:
+      'Turn learning goals into manageable daily actions with printable planners, weekly reviews and subject trackers. The pack is reusable and works for one subject or a complete study timetable.',
+    highlights: [
+      'Daily and weekly study planners',
+      'Maths and science revision trackers',
+      'Goal-setting and exam countdown pages',
+      'Reflection and progress review sheets',
+    ],
+    includes: ['32 printable planning pages', 'A4 and US Letter versions', 'Subject revision trackers', 'Unlimited personal prints'],
+    suitableFor: 'Students, homeschoolers and lifelong learners who want a more organised study routine.',
+  },
+]
+
+export function findProduct(slug) {
+  return products.find((product) => product.slug === slug)
+}

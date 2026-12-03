@@ -17,6 +17,8 @@ import Terms from './pages/Terms.jsx'
 import NotFound from './pages/NotFound.jsx'
 import ScrollReveal from './components/ScrollReveal.jsx'
 import Science from './pages/Science.jsx'
+import Purchase from './pages/Purchase.jsx'
+import ProductDetail from './pages/ProductDetail.jsx'
 
 export default function App() {
   useEffect(() => {
@@ -70,6 +72,8 @@ export default function App() {
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
             <Route path="/science" element={<Science />} />
+            <Route path="/purchase" element={<Purchase />} />
+            <Route path="/purchase/:slug" element={<ProductDetail />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </main>
